@@ -6,7 +6,7 @@ public class SmartBean {
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
         
-        String[] daftarKopi = new String[10];
+        BijiKopi[] daftarKopi = new BijiKopi[10];
         
         int jumlahKopi = 0;
         boolean isRunning = true;
@@ -28,7 +28,19 @@ public class SmartBean {
                 case 1:
                     if (jumlahKopi < daftarKopi.length) {
                         System.out.print("Masukkan nama biji kopi: ");
-                        daftarKopi[jumlahKopi] = scanner.nextLine();
+                        String namaBaru = scanner.nextLine();
+
+                        System.out.print("Masukkan asal daerah: ");
+                        String asalBaru = scanner.nextLine();
+
+                        System.out.print("Masukkan harga per kg: ");
+                        
+                        int hargaBaru = scanner.nextInt();
+                        scanner.nextLine();
+
+                        BijiKopi kopiBaru = new BijiKopi(namaBaru, asalBaru, hargaBaru);
+                        
+                        daftarKopi[jumlahKopi] = kopiBaru;
                         
                         jumlahKopi++;
                         System.out.println("Biji kopi berhasil ditambahkan!");
@@ -42,7 +54,9 @@ public class SmartBean {
                         System.out.println("Belum ada biji kopi.");
                     } else {
                         for (int i = 0; i < jumlahKopi; i++) {
-                            System.out.printf("%d. Jenis: %s%n", (i + 1), daftarKopi[i]);
+                            System.out.print((i + 1) + ". ");
+                            
+                            daftarKopi[i].tampilkanInfoKopi();
                         }
                     }
                     break;
