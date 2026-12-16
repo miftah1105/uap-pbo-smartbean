@@ -7,14 +7,15 @@ public abstract class ProdukKopi {
 
     public static int totalKopiBerhasilDibuat = 0;
 
-    public ProdukKopi(String namaKopi, String asalDaerah, int harga) {
+    public ProdukKopi(String namaKopi, String asalDaerah, int harga) throws Exception {
+        if (harga <= 0) {
+            throw new Exception("Harga tidak valid (harus lebih dari nol)!");
+        }
         this.namaKopi = namaKopi;
         this.asalDaerah = asalDaerah;
         this.harga = harga;
-
         totalKopiBerhasilDibuat++;
     }
-
     public String getNamaKopi() {
         return this.namaKopi;
     }

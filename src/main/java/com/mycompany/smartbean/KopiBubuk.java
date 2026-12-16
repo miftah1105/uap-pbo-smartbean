@@ -3,8 +3,9 @@ package com.mycompany.smartbean;
 public class KopiBubuk extends ProdukKopi implements DapatDinilai {
     private String ukuranGiling;
 
-    public KopiBubuk(String namaKopi, String asalDaerah, int harga, String ukuranGiling) {
+    public KopiBubuk(String namaKopi, String asalDaerah, int harga, String ukuranGiling) throws Exception {
         super(namaKopi, asalDaerah, harga);
+        if (ukuranGiling.isBlank()) throw new Exception("Ukuran giling tidak boleh kosong!");
         this.ukuranGiling = ukuranGiling;
     }
 
