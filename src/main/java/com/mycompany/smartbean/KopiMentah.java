@@ -1,6 +1,6 @@
 package com.mycompany.smartbean;
 
-public class KopiMentah extends ProdukKopi {
+public class KopiMentah extends ProdukKopi implements DapatDikirim {
     private int beratKarungKg;
 
     public KopiMentah(String namaKopi, String asalDaerah, int harga, int beratKarungKg) {
@@ -29,5 +29,15 @@ public class KopiMentah extends ProdukKopi {
     @Override
     public void caraPenggunaan() {
         System.out.println("-> Info: Kopi mentah harus disangrai dulu sebelum diseduh.");
+    }
+    
+    @Override
+    public void hitungDiskon() {
+        System.out.println("-> Diskon: 15% untuk pembelian karung penuh.");
+    }
+
+    @Override
+    public void prosesKirim() {
+        System.out.println("-> [PROSES KIRIM] Karung kopi mentah dikirim via ekspedisi kargo.");
     }
 }

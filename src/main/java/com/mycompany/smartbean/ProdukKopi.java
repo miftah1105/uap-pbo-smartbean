@@ -1,6 +1,6 @@
 package com.mycompany.smartbean;
 
-public class ProdukKopi {
+public abstract class ProdukKopi {
     private String namaKopi;
     private String asalDaerah;
     private int harga;
@@ -51,4 +51,6 @@ public class ProdukKopi {
     public void caraPenggunaan() {
         System.out.println("-> Info: Produk kopi disimpan di tempat kering dan tertutup.");
     }
+    
+    public abstract void hitungDiskon();
 }

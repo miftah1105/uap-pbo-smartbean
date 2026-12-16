@@ -1,6 +1,6 @@
 package com.mycompany.smartbean;
 
-public class KopiSangrai extends ProdukKopi {
+public class KopiSangrai extends ProdukKopi implements DapatDikirim, DapatDinilai {
     private String tingkatSangrai;
 
     public KopiSangrai(String namaKopi, String asalDaerah, int harga, String tingkatSangrai) {
@@ -25,5 +25,20 @@ public class KopiSangrai extends ProdukKopi {
     @Override
     public void caraPenggunaan() {
         System.out.println("-> Info: Kopi sangrai digiling dulu, lalu langsung diseduh.");
+    }
+    
+    @Override
+    public void hitungDiskon() {
+        System.out.println("-> Diskon: 10% untuk pembelian di atas 5 kg.");
+    }
+
+    @Override
+    public void prosesKirim() {
+        System.out.println("-> [PROSES KIRIM] Kopi sangrai dikemas kedap udara lalu dikirim via kurir.");
+    }
+
+    @Override
+    public void beriRating(int bintang) {
+        System.out.println("-> [ULASAN] Kopi sangrai ini mendapat rating " + bintang + "/5 Bintang.");
     }
 }

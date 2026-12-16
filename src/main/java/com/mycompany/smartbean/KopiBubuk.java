@@ -1,13 +1,44 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package com.mycompany.smartbean;
 
-/**
- *
- * @author MIFTAHUL ULUM
- */
-public class KopiBubuk {
+public class KopiBubuk extends ProdukKopi implements DapatDinilai {
+    private String ukuranGiling;
+
+    public KopiBubuk(String namaKopi, String asalDaerah, int harga, String ukuranGiling) {
+        super(namaKopi, asalDaerah, harga);
+        this.ukuranGiling = ukuranGiling;
+    }
+
+    public String getUkuranGiling() {
+        return this.ukuranGiling;
+    }
+
+    public void setUkuranGiling(String ukuranGiling) {
+        if (ukuranGiling.equalsIgnoreCase("Halus") || ukuranGiling.equalsIgnoreCase("Sedang")
+                || ukuranGiling.equalsIgnoreCase("Kasar")) {
+            this.ukuranGiling = ukuranGiling;
+        } else {
+            System.out.println("Ukuran giling tidak valid!");
+        }
+    }
+
+    @Override
+    public void tampilkanInfo() {
+        System.out.printf("[Kopi Bubuk]   Nama: %-15s | Asal: %-10s | Harga: Rp%d/kg | Giling: %s%n",
+                this.getNamaKopi(), this.getAsalDaerah(), this.getHarga(), this.ukuranGiling);
+    }
+
+    @Override
+    public void caraPenggunaan() {
+        System.out.println("-> Info: Kopi bubuk langsung diseduh, simpan di wadah kedap udara.");
+    }
     
+    @Override
+    public void hitungDiskon() {
+        System.out.println("-> Diskon: tidak ada, harga kopi bubuk sudah harga promo.");
+    }
+
+    @Override
+    public void beriRating(int bintang) {
+        System.out.println("-> [ULASAN] Kopi bubuk ini mendapat rating " + bintang + "/5 Bintang.");
+    }
 }
