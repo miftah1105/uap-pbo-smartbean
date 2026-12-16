@@ -1,6 +1,10 @@
 package com.mycompany.smartbean;
 
-public abstract class ProdukKopi {
+import java.io.Serializable;
+
+public abstract class ProdukKopi implements Serializable {
+    private static final long serialVersionUID = 1L;
+    
     private String namaKopi;
     private String asalDaerah;
     private int harga;

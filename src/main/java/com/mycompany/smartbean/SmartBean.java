@@ -15,15 +15,20 @@ public class SmartBean {
         TokoKopi toko = new TokoKopi("SmartBean");
         toko.bukaToko();
 
-        try {
-            toko.tambahKopi(new KopiSangrai("Arabika Gayo", "Aceh", 150000, "Medium"));
-            toko.tambahKopi(new KopiMentah("Robusta Lampung", "Lampung", 90000, 60));
-            toko.tambahKopi(new KopiBubuk("Toraja", "Sulawesi", 120000, "Halus"));
-        } catch (Exception e) {
-            System.out.println("[ERROR] " + e.getMessage());
+        toko.muatDataDariFile();
+
+        if (toko.getJumlahKopi() == 0) {
+
+            try {
+                toko.tambahKopi(new KopiSangrai("Arabika Gayo", "Aceh", 150000, "Medium"));
+                toko.tambahKopi(new KopiMentah("Robusta Lampung", "Lampung", 90000, 60));
+                toko.tambahKopi(new KopiBubuk("Toraja", "Sulawesi", 120000, "Halus"));
+            } catch (Exception e) {
+                System.out.println("[ERROR] " + e.getMessage());
+            }
+            toko.tambahPelanggan(new Pelanggan("P01", "Andi"));
+            toko.tambahPelanggan(new Pelanggan("P02", "Sari"));
         }
-        toko.tambahPelanggan(new Pelanggan("P01", "Andi"));
-        toko.tambahPelanggan(new Pelanggan("P02", "Sari"));
 
         boolean isRunning = true;
 
@@ -37,8 +42,9 @@ public class SmartBean {
             System.out.println("3. Cari Biji Kopi (Demo Custom Exception)");
             System.out.println("4. Kelola Pelanggan (Demo HashMap)");
             System.out.println("5. Pembelian (Demo Association)");
-            System.out.println("6. Keluar");
-            System.out.print("Pilih menu (1-6): ");
+            System.out.println("6. Baca Log Transaksi");
+            System.out.println("7. Simpan & Keluar");
+            System.out.print("Pilih menu (1-7): ");
 
             try {
                 int pilihan = scanner.nextInt();
@@ -156,6 +162,11 @@ public class SmartBean {
                         break;
 
                     case 6:
+                        toko.bacaLogTransaksi();
+                        break;
+
+                    case 7:
+                        toko.simpanDataKeFile();
                         isRunning = false;
                         System.out.println("Terima kasih!");
                         break;

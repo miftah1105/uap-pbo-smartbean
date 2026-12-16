@@ -1,6 +1,10 @@
 package com.mycompany.smartbean;
 
+import java.io.FileWriter;
+import java.io.IOException;
+
 public class TransaksiPembelian {
+
     public static void prosesBeli(Pelanggan pelanggan, ProdukKopi kopi) {
         System.out.println("\n===== STRUK TRANSAKSI =====");
         System.out.println("Pembeli : " + pelanggan.getNama() + " (" + pelanggan.getKode() + ")");
@@ -14,5 +18,11 @@ public class TransaksiPembelian {
             ((DapatDikirim) kopi).prosesKirim();
         }
         System.out.println("===========================");
+
+        try (FileWriter pipaTulis = new FileWriter("log_transaksi.txt", true)) {
+            pipaTulis.write("Pembeli: " + pelanggan.getNama() + " | Produk: " + kopi.getNamaKopi() + "\n");
+        } catch (IOException e) {
+            System.out.println("Gagal menulis log: " + e.getMessage());
+        }
     }
 }

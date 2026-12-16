@@ -1,6 +1,10 @@
 package com.mycompany.smartbean;
 
-public class Pelanggan {
+import java.io.Serializable;
+
+public class Pelanggan implements Serializable {
+    private static final long serialVersionUID = 1L;
+
     private String kode;
     private String nama;
 
@@ -9,6 +13,11 @@ public class Pelanggan {
         this.nama = nama;
     }
 
-    public String getKode() { return this.kode; }
-    public String getNama() { return this.nama; }
+    public String getKode() {
+        return this.kode;
+    }
+
+    public String getNama() {
+        return this.nama;
+    }
 }
