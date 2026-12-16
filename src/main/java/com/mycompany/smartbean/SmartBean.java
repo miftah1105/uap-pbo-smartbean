@@ -2,6 +2,32 @@ package com.mycompany.smartbean;
 import java.util.Scanner;
 
 public class SmartBean {
+    
+    public static void cariKopi(String nama, BijiKopi[] daftarKopi, int jumlahKopi) {
+    System.out.println("Mencari biji kopi dengan nama: " + nama);
+    boolean ditemukan = false;
+    for (int i = 0; i < jumlahKopi; i++) {
+        if (daftarKopi[i].getNamaKopi().equalsIgnoreCase(nama)) {
+            System.out.print("- Ditemukan: ");
+            daftarKopi[i].tampilkanInfoKopi();
+            ditemukan = true;
+        }
+    }
+    if (!ditemukan) System.out.println("Biji kopi tidak ditemukan.");
+}
+
+public static void cariKopi(int hargaMaks, BijiKopi[] daftarKopi, int jumlahKopi) {
+    System.out.println("Mencari biji kopi dengan harga maksimal: Rp" + hargaMaks);
+    boolean ditemukan = false;
+    for (int i = 0; i < jumlahKopi; i++) {
+        if (daftarKopi[i].getHarga() <= hargaMaks) {
+            System.out.print("- Ditemukan: ");
+            daftarKopi[i].tampilkanInfoKopi();
+            ditemukan = true;
+        }
+    }
+    if (!ditemukan) System.out.println("Biji kopi tidak ditemukan.");
+}
 
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
@@ -15,11 +41,11 @@ public class SmartBean {
         System.out.println("Toko Biji Kopi Pilihan Nusantara");
         
         while (isRunning) {
-            System.out.println("\n--- MENU UTAMA ---");
             System.out.println("1. Tambah Biji Kopi");
             System.out.println("2. Lihat Daftar Biji Kopi");
-            System.out.println("3. Keluar");
-            System.out.print("Pilih menu (1-3): ");
+            System.out.println("3. Cari Biji Kopi");
+            System.out.println("4. Keluar");
+            System.out.print("Pilih menu (1-4): ");
 
             int pilihan = scanner.nextInt();
             scanner.nextLine(); // membersihkan sisa Enter
@@ -47,7 +73,7 @@ public class SmartBean {
                     } else {
                         System.out.println("Rak penuh!");
                     }
-                    break;
+                break;
                     
                 case 2:
                     if (jumlahKopi == 0) {
@@ -58,13 +84,43 @@ public class SmartBean {
                             
                             daftarKopi[i].tampilkanInfoKopi();
                         }
+                        
+                        System.out.println("\n* Total Biji Kopi yang Terdaftar: " + BijiKopi.totalKopiBerhasilDibuat);
                     }
-                    break;
+                    System.out.print("Tekan Enter untuk melanjutkan...");
+                    scanner.nextLine();
+                break;
             
                 case 3:
+                    System.out.println("\n-- Fitur Cari Biji Kopi --");
+                    System.out.println("1. Cari berdasarkan Nama");
+                    System.out.println("2. Cari berdasarkan Harga Maksimal");
+                    System.out.print("Pilih (1/2): ");
+                    int modeCari = scanner.nextInt();
+                    scanner.nextLine();
+
+                    if (modeCari == 1) {
+                        System.out.print("Masukkan Nama: ");
+                        String kataKunci = scanner.nextLine();
+                        cariKopi(kataKunci, daftarKopi, jumlahKopi);
+                    } else if (modeCari == 2) {
+                        System.out.print("Masukkan Harga Maksimal: ");
+                        int angkaKunci = scanner.nextInt();
+                        scanner.nextLine();
+                        cariKopi(angkaKunci, daftarKopi, jumlahKopi);
+                    } else {
+                        System.out.println("Pilihan tidak valid.");
+                    }
+
+                    System.out.print("Tekan Enter untuk melanjutkan...");
+                    scanner.nextLine();
+                break;
+                
+                case 4:
                     isRunning = false;
                     System.out.println("Terima kasih!");
-                    break;
+                break;
+                
                 default:
                     System.out.println("Pilihan tidak valid!");
             } 

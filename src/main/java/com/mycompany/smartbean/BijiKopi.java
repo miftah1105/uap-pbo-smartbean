@@ -1,17 +1,50 @@
 package com.mycompany.smartbean;
 
 public class BijiKopi {
-    String namaKopi;
-    String asalDaerah;
-    int harga;
+    private String namaKopi;
+    private String asalDaerah;
+    private int harga;
 
-    public BijiKopi(String nama, String asal, int hargaKopi) {
-        namaKopi = nama;
-        asalDaerah = asal;
-        harga = hargaKopi;
+    public static int totalKopiBerhasilDibuat = 0;
+
+    public BijiKopi(String namaKopi, String asalDaerah, int harga) {
+        this.namaKopi = namaKopi;
+        this.asalDaerah = asalDaerah;
+        this.harga = harga;
+
+        totalKopiBerhasilDibuat++;
     }
-    
+
+    public String getNamaKopi() {
+        return this.namaKopi;
+    }
+
+    public void setNamaKopi(String namaKopi) {
+        this.namaKopi = namaKopi;
+    }
+
+    public String getAsalDaerah() {
+        return this.asalDaerah;
+    }
+
+    public void setAsalDaerah(String asalDaerah) {
+        this.asalDaerah = asalDaerah;
+    }
+
+    public int getHarga() {
+        return this.harga;
+    }
+
+    public void setHarga(int harga) {
+        if (harga > 0) {
+            this.harga = harga;
+        } else {
+            System.out.println("Harga tidak valid!");
+        }
+    }
+
     public void tampilkanInfoKopi() {
-        System.out.printf("Nama: %-15s | Asal: %-12s | Harga: Rp%d/kg%n", namaKopi, asalDaerah, harga);
+        System.out.printf("Nama: %-15s | Asal: %-12s | Harga: Rp%d/kg%n",
+                this.namaKopi, this.asalDaerah, this.harga);
     }
 }
