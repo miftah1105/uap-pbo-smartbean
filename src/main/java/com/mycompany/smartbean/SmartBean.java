@@ -3,26 +3,26 @@ import java.util.Scanner;
 
 public class SmartBean {
     
-    public static void cariKopi(String nama, BijiKopi[] daftarKopi, int jumlahKopi) {
+    public static void cariKopi(String nama, ProdukKopi[] daftarKopi, int jumlahKopi) {
     System.out.println("Mencari biji kopi dengan nama: " + nama);
     boolean ditemukan = false;
     for (int i = 0; i < jumlahKopi; i++) {
         if (daftarKopi[i].getNamaKopi().equalsIgnoreCase(nama)) {
             System.out.print("- Ditemukan: ");
-            daftarKopi[i].tampilkanInfoKopi();
+            daftarKopi[i].tampilkanInfo();
             ditemukan = true;
         }
     }
     if (!ditemukan) System.out.println("Biji kopi tidak ditemukan.");
 }
 
-public static void cariKopi(int hargaMaks, BijiKopi[] daftarKopi, int jumlahKopi) {
+public static void cariKopi(int hargaMaks, ProdukKopi[] daftarKopi, int jumlahKopi) {
     System.out.println("Mencari biji kopi dengan harga maksimal: Rp" + hargaMaks);
     boolean ditemukan = false;
     for (int i = 0; i < jumlahKopi; i++) {
         if (daftarKopi[i].getHarga() <= hargaMaks) {
             System.out.print("- Ditemukan: ");
-            daftarKopi[i].tampilkanInfoKopi();
+            daftarKopi[i].tampilkanInfo();
             ditemukan = true;
         }
     }
@@ -32,7 +32,7 @@ public static void cariKopi(int hargaMaks, BijiKopi[] daftarKopi, int jumlahKopi
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
         
-        BijiKopi[] daftarKopi = new BijiKopi[10];
+        ProdukKopi[] daftarKopi = new ProdukKopi[10];
         
         int jumlahKopi = 0;
         boolean isRunning = true;
@@ -64,7 +64,7 @@ public static void cariKopi(int hargaMaks, BijiKopi[] daftarKopi, int jumlahKopi
                         int hargaBaru = scanner.nextInt();
                         scanner.nextLine();
 
-                        BijiKopi kopiBaru = new BijiKopi(namaBaru, asalBaru, hargaBaru);
+                        ProdukKopi kopiBaru = new ProdukKopi(namaBaru, asalBaru, hargaBaru);
                         
                         daftarKopi[jumlahKopi] = kopiBaru;
                         
@@ -82,10 +82,10 @@ public static void cariKopi(int hargaMaks, BijiKopi[] daftarKopi, int jumlahKopi
                         for (int i = 0; i < jumlahKopi; i++) {
                             System.out.print((i + 1) + ". ");
                             
-                            daftarKopi[i].tampilkanInfoKopi();
+                            daftarKopi[i].tampilkanInfo();
                         }
                         
-                        System.out.println("\n* Total Biji Kopi yang Terdaftar: " + BijiKopi.totalKopiBerhasilDibuat);
+                        System.out.println("\n* Total Biji Kopi yang Terdaftar: " + ProdukKopi.totalKopiBerhasilDibuat);
                     }
                     System.out.print("Tekan Enter untuk melanjutkan...");
                     scanner.nextLine();
