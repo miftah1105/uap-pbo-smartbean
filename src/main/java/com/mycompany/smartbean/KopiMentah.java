@@ -1,13 +1,33 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package com.mycompany.smartbean;
 
-/**
- *
- * @author MIFTAHUL ULUM
- */
-public class KopiMentah {
-    
+public class KopiMentah extends ProdukKopi {
+    private int beratKarungKg;
+
+    public KopiMentah(String namaKopi, String asalDaerah, int harga, int beratKarungKg) {
+        super(namaKopi, asalDaerah, harga);
+        this.beratKarungKg = beratKarungKg;
+    }
+
+    public int getBeratKarungKg() {
+        return this.beratKarungKg;
+    }
+
+    public void setBeratKarungKg(int beratKarungKg) {
+        if (beratKarungKg > 0) {
+            this.beratKarungKg = beratKarungKg;
+        } else {
+            System.out.println("Berat tidak valid!");
+        }
+    }
+
+    @Override
+    public void tampilkanInfo() {
+        System.out.printf("[Kopi Mentah]  Nama: %-15s | Asal: %-10s | Harga: Rp%d/kg | Karung: %d kg%n",
+                this.getNamaKopi(), this.getAsalDaerah(), this.getHarga(), this.beratKarungKg);
+    }
+
+    @Override
+    public void caraPenggunaan() {
+        System.out.println("-> Info: Kopi mentah harus disangrai dulu sebelum diseduh.");
+    }
 }

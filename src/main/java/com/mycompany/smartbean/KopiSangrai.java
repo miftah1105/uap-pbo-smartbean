@@ -1,13 +1,29 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package com.mycompany.smartbean;
 
-/**
- *
- * @author MIFTAHUL ULUM
- */
-public class KopiSangrai {
-    
+public class KopiSangrai extends ProdukKopi {
+    private String tingkatSangrai;
+
+    public KopiSangrai(String namaKopi, String asalDaerah, int harga, String tingkatSangrai) {
+        super(namaKopi, asalDaerah, harga);
+        this.tingkatSangrai = tingkatSangrai;
+    }
+
+    public String getTingkatSangrai() {
+        return this.tingkatSangrai;
+    }
+
+    public void setTingkatSangrai(String tingkatSangrai) {
+        this.tingkatSangrai = tingkatSangrai;
+    }
+
+    @Override
+    public void tampilkanInfo() {
+        System.out.printf("[Kopi Sangrai] Nama: %-15s | Asal: %-10s | Harga: Rp%d/kg | Sangrai: %s%n",
+                this.getNamaKopi(), this.getAsalDaerah(), this.getHarga(), this.tingkatSangrai);
+    }
+
+    @Override
+    public void caraPenggunaan() {
+        System.out.println("-> Info: Kopi sangrai digiling dulu, lalu langsung diseduh.");
+    }
 }

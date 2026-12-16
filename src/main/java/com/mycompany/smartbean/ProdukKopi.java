@@ -47,4 +47,8 @@ public class ProdukKopi {
         System.out.printf("Nama: %-15s | Asal: %-12s | Harga: Rp%d/kg%n",
                 this.namaKopi, this.asalDaerah, this.harga);
     }
+    
+    public void caraPenggunaan() {
+        System.out.println("-> Info: Produk kopi disimpan di tempat kering dan tertutup.");
+    }
 }

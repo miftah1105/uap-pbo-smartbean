@@ -53,6 +53,18 @@ public static void cariKopi(int hargaMaks, ProdukKopi[] daftarKopi, int jumlahKo
             switch (pilihan) {
                 case 1:
                     if (jumlahKopi < daftarKopi.length) {
+                        System.out.println("\n-- Pilih Jenis Kopi --");
+                        System.out.println("1. Kopi Sangrai");
+                        System.out.println("2. Kopi Mentah");
+                        System.out.print("Pilihan (1/2): ");
+                        int jenis = scanner.nextInt();
+                        scanner.nextLine();
+
+                        if (jenis != 1 && jenis != 2) {
+                            System.out.println("Pilihan tidak valid.");
+                            break;
+                        }
+
                         System.out.print("Masukkan nama biji kopi: ");
                         String namaBaru = scanner.nextLine();
 
@@ -60,18 +72,24 @@ public static void cariKopi(int hargaMaks, ProdukKopi[] daftarKopi, int jumlahKo
                         String asalBaru = scanner.nextLine();
 
                         System.out.print("Masukkan harga per kg: ");
-                        
                         int hargaBaru = scanner.nextInt();
                         scanner.nextLine();
 
-                        ProdukKopi kopiBaru = new ProdukKopi(namaBaru, asalBaru, hargaBaru);
-                        
-                        daftarKopi[jumlahKopi] = kopiBaru;
-                        
+                        if (jenis == 1) {
+                            System.out.print("Masukkan tingkat sangrai (Light/Medium/Dark): ");
+                            String tingkat = scanner.nextLine();
+                            daftarKopi[jumlahKopi] = new KopiSangrai(namaBaru, asalBaru, hargaBaru, tingkat);
+                        } else {
+                            System.out.print("Masukkan berat karung (kg): ");
+                            int berat = scanner.nextInt();
+                            scanner.nextLine();
+                            daftarKopi[jumlahKopi] = new KopiMentah(namaBaru, asalBaru, hargaBaru, berat);
+                        }
+
                         jumlahKopi++;
                         System.out.println("Biji kopi berhasil ditambahkan!");
                     } else {
-                        System.out.println("Rak penuh!");
+                         System.out.println("Rak penuh!");
                     }
                 break;
                     
@@ -81,8 +99,9 @@ public static void cariKopi(int hargaMaks, ProdukKopi[] daftarKopi, int jumlahKo
                     } else {
                         for (int i = 0; i < jumlahKopi; i++) {
                             System.out.print((i + 1) + ". ");
-                            
                             daftarKopi[i].tampilkanInfo();
+                            daftarKopi[i].caraPenggunaan();
+                            System.out.println();
                         }
                         
                         System.out.println("\n* Total Biji Kopi yang Terdaftar: " + ProdukKopi.totalKopiBerhasilDibuat);
