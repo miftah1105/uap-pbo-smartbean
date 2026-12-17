@@ -1,13 +1,18 @@
 package com.mycompany.smartbean;
 
 import java.io.Serializable;
+import java.time.LocalDate;
 
 public abstract class ProdukKopi implements Serializable {
+
     private static final long serialVersionUID = 1L;
-    
+
     private String namaKopi;
     private String asalDaerah;
     private int harga;
+
+    private LocalDate tanggalMasuk;
+    private String catatan;
 
     public static int totalKopiBerhasilDibuat = 0;
 
@@ -20,6 +25,23 @@ public abstract class ProdukKopi implements Serializable {
         this.harga = harga;
         totalKopiBerhasilDibuat++;
     }
+
+    public LocalDate getTanggalMasuk() {
+        return this.tanggalMasuk;
+    }
+
+    public void setTanggalMasuk(LocalDate tanggalMasuk) {
+        this.tanggalMasuk = tanggalMasuk;
+    }
+
+    public String getCatatan() {
+        return this.catatan;
+    }
+
+    public void setCatatan(String catatan) {
+        this.catatan = catatan;
+    }
+
     public String getNamaKopi() {
         return this.namaKopi;
     }
@@ -52,10 +74,10 @@ public abstract class ProdukKopi implements Serializable {
         System.out.printf("Nama: %-15s | Asal: %-12s | Harga: Rp%d/kg%n",
                 this.namaKopi, this.asalDaerah, this.harga);
     }
-    
+
     public void caraPenggunaan() {
         System.out.println("-> Info: Produk kopi disimpan di tempat kering dan tertutup.");
     }
-    
+
     public abstract void hitungDiskon();
 }

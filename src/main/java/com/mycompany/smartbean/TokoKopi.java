@@ -93,6 +93,19 @@ public class TokoKopi {
         return dataPelanggan.get(kode);
     }
 
+    public boolean adaKopi(String nama) {
+        for (ProdukKopi kopi : daftarKopi) {
+            if (kopi.getNamaKopi().equalsIgnoreCase(nama)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public void hapusKopi(int index) {
+        daftarKopi.remove(index);
+    }
+
     public ProdukKopi getKopi(int index) {
         return daftarKopi.get(index);
     }
