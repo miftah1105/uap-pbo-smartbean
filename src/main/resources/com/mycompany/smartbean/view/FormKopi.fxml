@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox spacing="8" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.mycompany.smartbean.controller.KopiController">
+    <padding>
+        <Insets top="15" right="15" bottom="15" left="15"/>
+    </padding>
+
+    <Label text="SmartBean - Form Data Kopi" style="-fx-font-size: 16px; -fx-font-weight: bold;"/>
+
+    <GridPane hgap="10" vgap="8">
+        <Label text="Nama Kopi" GridPane.rowIndex="0"/>
+        <TextField fx:id="tfNama" promptText="Contoh: Arabika Kintamani"
+                   GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+
+        <Label text="Asal Daerah" GridPane.rowIndex="1"/>
+        <ComboBox fx:id="cbAsal" promptText="Pilih asal"
+                  GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+
+        <Label text="Harga per kg" GridPane.rowIndex="2"/>
+        <TextField fx:id="tfHarga" promptText="Contoh: 150000" onKeyPressed="#handleTombol"
+                   GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+
+        <Label text="Jenis" GridPane.rowIndex="3"/>
+        <HBox spacing="10" GridPane.columnIndex="1" GridPane.rowIndex="3">
+            <RadioButton fx:id="rbSangrai" text="Sangrai" selected="true">
+                <toggleGroup>
+                    <ToggleGroup fx:id="grupJenis"/>
+                </toggleGroup>
+            </RadioButton>
+            <RadioButton fx:id="rbMentah" text="Mentah" toggleGroup="$grupJenis"/>
+            <RadioButton fx:id="rbBubuk" text="Bubuk" toggleGroup="$grupJenis"/>
+        </HBox>
+
+        <Label text="Detail" GridPane.rowIndex="4"/>
+        <TextField fx:id="tfDetail" promptText="Sangrai: Medium | Mentah: 60 (kg) | Bubuk: Halus"
+                   prefWidth="330" GridPane.columnIndex="1" GridPane.rowIndex="4"/>
+
+        <Label text="Tanggal Masuk" GridPane.rowIndex="5"/>
+        <DatePicker fx:id="dpTanggal" GridPane.columnIndex="1" GridPane.rowIndex="5"/>
+
+        <Label text="Catatan" GridPane.rowIndex="6"/>
+        <TextArea fx:id="taCatatan" prefRowCount="2" prefWidth="330"
+                  GridPane.columnIndex="1" GridPane.rowIndex="6"/>
+
+        <CheckBox fx:id="chkValid" text="Data sudah saya periksa"
+                  GridPane.columnIndex="1" GridPane.rowIndex="7"/>
+    </GridPane>
+
+    <Label fx:id="lblStatus" text="Siap."/>
+
+    <HBox spacing="10">
+        <Button fx:id="btnSimpan" text="Simpan" onAction="#handleForm"/>
+        <Button fx:id="btnReset" text="Reset" onAction="#handleForm"/>
+        <Button text="Ubah Harga" onAction="#handleUbahHarga"/>
+        <Button text="Hapus" onAction="#handleHapus"/>
+    </HBox>
+
+    <Label text="Daftar kopi (klik dua kali untuk detail)"/>
+    <ListView fx:id="daftar" prefHeight="150" onMouseClicked="#handleKlik"/>
+</VBox>

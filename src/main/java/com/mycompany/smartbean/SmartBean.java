@@ -1,5 +1,13 @@
 package com.mycompany.smartbean;
 
+import com.mycompany.smartbean.model.Pelanggan;
+import com.mycompany.smartbean.model.TokoKopi;
+import com.mycompany.smartbean.model.KopiMentah;
+import com.mycompany.smartbean.model.TransaksiPembelian;
+import com.mycompany.smartbean.model.KopiTidakDitemukanException;
+import com.mycompany.smartbean.model.KopiSangrai;
+import com.mycompany.smartbean.model.KopiBubuk;
+import com.mycompany.smartbean.model.ProdukKopi;
 import java.util.InputMismatchException;
 import java.util.Scanner;
 
@@ -15,7 +23,11 @@ public class SmartBean {
         TokoKopi toko = new TokoKopi("SmartBean");
         toko.bukaToko();
 
-        toko.muatDataDariFile();
+        try {
+            toko.muatDataDariFile();
+        } catch (Exception e) {
+            System.out.println("[ERROR] Gagal memuat data: " + e.getMessage());
+        }
 
         if (toko.getJumlahKopi() == 0) {
 
